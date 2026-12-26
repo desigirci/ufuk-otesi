@@ -63,7 +63,7 @@ export const SYSTEMS = {
 };
 
 export class World {
-  constructor(renderer, scene) {
+  constructor(renderer, scene, low) { this.q = low ? 2 : 1;
     this.r = renderer; this.scene = scene; this.time = 0; this.root = null; this.bodies = []; this.stations = []; this.rocks = [];
     this.sun = new THREE.PointLight('#fff', 3, 0, 0); scene.add(this.sun);
     this.amb = new THREE.AmbientLight('#8fa8d0', .1); scene.add(this.amb);
@@ -117,13 +117,13 @@ gl_FragColor=vec4(vec3(.7,.82,1.)*vA*uA,1.); }`
   }
   load(id, makeStation, rockGeo, rockMat) {
     this.clear(); this.id = id; const d = this.def = SYSTEMS[id]; const root = this.root = new THREE.Group(); this.scene.add(root); this.rts = [];
-    const nb = bake(this.r, S.nebulaFrag, { cA: { value: lin(d.neb.a) }, cB: { value: lin(d.neb.b) }, cC: { value: lin(d.neb.c) }, seed: { value: d.neb.seed }, dens: { value: d.neb.d } }, 2048, 1024);
+    const nb = bake(this.r, S.nebulaFrag, { cA: { value: lin(d.neb.a) }, cB: { value: lin(d.neb.b) }, cC: { value: lin(d.neb.c) }, seed: { value: d.neb.seed }, dens: { value: d.neb.d } }, 2048 / this.q, 1024 / this.q);
     this.rts.push(nb); this.skyU.uNebula.value = nb.texture; this.skyU.uNebI.value = d.neb.i; this.skyU.uMilkyI.value = d.milky;
     this.sun.color.set(d.star.light); this.sun.intensity = d.star.int; this.sun.position.set(0, 0, 0);
     this.uT = { value: 0 }; const O = V(0, 0, 0);
     if (d.hole) {
       const e = new THREE.Matrix3().setFromMatrix4(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(.12, 0, .3)));
-      const m = new THREE.Mesh(new THREE.SphereGeometry(d.hole.rb, 64, 40), new THREE.ShaderMaterial({ vertexShader: S.relVert, fragmentShader: S.holeFrag, uniforms: { ...this.skyU, uCenter: { value: O }, uRs: { value: d.hole.rs }, uRb: { value: d.hole.rb }, uTime: this.uT, uTilt: { value: e } }, transparent: true, depthWrite: false }));
+      const m = new THREE.Mesh(new THREE.SphereGeometry(d.hole.rb, 64, 40), new THREE.ShaderMaterial({ vertexShader: S.relVert, fragmentShader: this.q > 1 ? S.holeFrag.replace('i<150', 'i<80').replace('.12*(r-.6),.04,.9', '.2*(r-.6),.06,1.3') : S.holeFrag, uniforms: { ...this.skyU, uCenter: { value: O }, uRs: { value: d.hole.rs }, uRb: { value: d.hole.rb }, uTime: this.uT, uTilt: { value: e } }, transparent: true, depthWrite: false }));
       m.renderOrder = -50; root.add(m);
       this.bodies.push({ id: 'delik', name: 'Karanlık Göz', kind: 'star', r: 2200, pos: O, info: 'Dönen bir kara delik. Olay ufkunun ötesinden haber gelmez.' });
     } else {
@@ -151,7 +151,7 @@ gl_FragColor=vec4(vec3(.7,.82,1.)*vA*uA,1.); }`
   }
   addPlanet(b, root) {
     const grp = new THREE.Group(); grp.position.copy(b.pos); if (b.tilt) grp.rotation.z = b.tilt; root.add(grp);
-    let mat; const geo = new THREE.SphereGeometry(b.r, 128, 80); let clouds;
+    let mat; const geo = new THREE.SphereGeometry(b.r, 128 / this.q, 80 / this.q); let clouds;
     if (b.real === 'earth') {
       mat = new THREE.MeshStandardMaterial({ map: tex('2k_earth_daymap.jpg'), normalMap: tex('earth_normal_2048.jpg', false), normalScale: new THREE.Vector2(1.6, 1.6), roughness: 1, metalness: 0, emissiveMap: tex('2k_earth_nightmap.jpg'), emissive: lin('#ffcf90').multiplyScalar(1.7) });
       const spec = tex('earth_specular_2048.jpg', false);
@@ -167,7 +167,7 @@ gl_FragColor=vec4(vec3(.7,.82,1.)*vA*uA,1.); }`
       mat = new THREE.MeshStandardMaterial({ map: tex(b.real), roughness: 1, metalness: 0 }); if (b.bump) { mat.bumpMap = tex(b.real, true); mat.bumpScale = b.bump; }
     } else {
       const u = () => ({ uType: { value: b.type }, uMode: { value: 0 }, seed: { value: b.seed }, c1: { value: lin(b.c[0]) }, c2: { value: lin(b.c[1]) }, c3: { value: lin(b.c[2]) }, c4: { value: lin(b.c[3]) } });
-      const go = (mode, type) => { const k = u(); k.uMode.value = mode; if (type !== undefined) k.uType.value = type; const rt = bake(this.r, S.planetBakeFrag, k, 2048, 1024); this.rts.push(rt); return rt.texture; };
+      const go = (mode, type) => { const k = u(); k.uMode.value = mode; if (type !== undefined) k.uType.value = type; const rt = bake(this.r, S.planetBakeFrag, k, 2048 / this.q, 1024 / this.q); this.rts.push(rt); return rt.texture; };
       mat = new THREE.MeshStandardMaterial({ map: go(0), roughness: 1, metalness: 0 });
       if (b.type !== 4) { mat.bumpMap = go(1); mat.bumpScale = b.type === 0 ? 14 : 18; }
       if (b.type === 0) mat.roughnessMap = go(2);

@@ -35,8 +35,8 @@ export function glow(color, i = 3) { const k = 'g' + color + i; if (!mats[k]) { 
 export function boxUV(g, s = .05) {
   g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position, uv = new Float32Array(p.count * 2), a = V(0, 0, 0), b = V(0, 0, 0), c = V(0, 0, 0), n = V(0, 0, 0);
   for (let i = 0; i < p.count; i += 3) {
-    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); n.crossVectors(b.clone().sub(a), c.clone().sub(a)); const x = Math.abs(n.x), y = Math.abs(n.y), z = Math.abs(n.z);
-    [a, b, c].forEach((q, j) => { const [u, v] = x > y && x > z ? [q.z, q.y] : y > z ? [q.x, q.z] : [q.x, q.y]; uv[(i + j) * 2] = u * s; uv[(i + j) * 2 + 1] = v * s; });
+    a.fromBufferAttribute(p, i); b.fromBufferAttribute(p, i + 1); c.fromBufferAttribute(p, i + 2); n.crossVectors(b.clone().sub(a), c.clone().sub(a)); const sg = [n.x < 0 ? 1 : -1, 1, n.z < 0 ? -1 : 1], x = Math.abs(n.x), y = Math.abs(n.y), z = Math.abs(n.z);
+    [a, b, c].forEach((q, j) => { const [u, v] = x > y && x > z ? [q.z * sg[0], q.y] : y > z ? [q.x, q.z] : [q.x * sg[2], q.y]; uv[(i + j) * 2] = u * s; uv[(i + j) * 2 + 1] = v * s; });
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g;
 }

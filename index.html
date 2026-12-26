@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Ufuk Ötesi: Anka'nın Yolculuğu</title>
 <meta name="description" content="Keşif gemisi Anka'nın köprüsünde geçen, tarayıcıda oynanan 3B uzay simülasyonu.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b0f16'/><circle cx='16' cy='18' r='8' fill='none' stroke='%2358b8ff' stroke-width='2.5'/><path d='M16 3l3 22h-6z' fill='%23ffb454'/></svg>">
+<meta name="theme-color" content="#090c12"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
@@ -15,14 +16,13 @@
   <section id="contacts" aria-label="Temaslar"></section>
   <div id="marks"></div>
   <div id="radio" role="status"></div>
-  <section id="stat">
-    <div class="bar" data-k="shield"><span>Kalkan</span><i><b></b></i><em></em></div><div class="bar" data-k="hull"><span>Gövde</span><i><b></b></i><em></em></div><div class="bar" data-k="energy"><span>Enerji</span><i><b></b></i><em></em></div>
-    <div id="spd"><b>0</b><span>m/s</span><i><u></u></i><em id="mode"></em></div>
-  </section>
-  <nav id="acts"></nav>
-  <section id="power"></section>
   <div id="toast" role="status"></div>
-  <div id="stick" hidden><i></i></div><div id="thr" hidden><button data-t="1" aria-label="Gaz artır">+</button><button data-t="-1" aria-label="Gaz azalt">−</button></div>
+  <div id="mini"><i id="msh" title="Kalkan"><b></b></i><i id="mhu" title="Gövde"><b></b></i><span id="mtx"></span></div>
+  <div id="stick" hidden aria-label="Yön kolu"><i></i></div>
+  <button id="fire" hidden>ATEŞ</button>
+  <button id="prim" hidden></button>
+  <section id="flat" hidden><nav id="ftabs"><button data-p="L">Radar</button><button data-p="C">İşim</button><button data-p="R">Gemi</button></nav><canvas width="960" height="600"></canvas></section>
+  <div id="top"><button id="bfull" aria-label="Tam ekran">⛶</button><button id="bmenu" aria-label="Menü">☰</button></div>
 </div>
 <div id="chap" hidden><small></small><h2></h2></div>
 <div id="dlg" hidden role="dialog" aria-live="polite"><div class="who"><svg viewBox="0 0 80 80"></svg></div><div class="body"><h3></h3><p></p><div class="ch"></div></div></div>

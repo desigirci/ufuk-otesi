@@ -6,29 +6,34 @@ Kayıp gemi Turna'nın izini Güneş Sistemi'nden bir kara deliğin kıyısına 
 
 ## Roller
 
-| Rol | Bonus | Yetenek (B) |
-|---|---|---|
-| Kaptan | Diyaloglarda ek seçenekler | Tek Yürek: 12 sn boyunca her şey %35 güçlü |
-| Pilot | %40 daha çevik ve hızlı gemi | Kaçınma Manevrası |
-| Taktik Subayı | %40 ışın hasarı, geniş atış açısı | Tam Salvo: dört torpido |
-| Bilim Subayı | İki kat hızlı, uzun menzilli tarama | Rezonans Darbesi: kalkan çökertir |
-| Başmühendis | İki ek güç birimi, yavaş gövde onarımı | Acil Onarım |
+Her rolün işi farklı; geri kalan görevleri mürettebat kendisi yapar.
 
-Oyun sırasında 1–5 ile koltuk değiştirebilirsin. Boş kalan işleri mürettebat yürütür.
+| Rol | Senin işin | Yetenek |
+|---|---|---|
+| Kaptan | Dört subaya emir verirsin, adımlara sen karar verirsin; müzakerede ek seçenekler | Tek Yürek: 12 sn boyunca her şey güçlenir |
+| Pilot | Gemiyi uçurur, akı koridorunda işareti halkada tutup hızlanırsın | Kaçınma Manevrası |
+| Taktik Subayı | Ateş, torpido kilidi, kalkan yönü, düşmanın silahını ya da motorunu vurma | Tam Salvo |
+| Bilim Subayı | Taramalarda frekans ve fazı elle yakalarsın | Rezonans Darbesi: kalkan çökertir |
+| Başmühendis | Güç dağıtımı, reaktör ısısı, arızalı devrelerin onarımı | Acil Onarım |
+
+Oyun sırasında menüden ya da 1–5 ile koltuk değiştirebilirsin.
 
 ## Kontroller
 
+**Telefon ve tablet:** Alttaki panelde Radar, kendi işin ve Gemi sekmeleri var. Turuncu düğme her zaman sıradaki adımdır. Etrafa bakmak için ekranı sürükle.
+
+**Bilgisayar:** Koltuğun önündeki ekranlara, tuşlara, gaz koluna ve yön çubuğuna fareyle tıkla ya da klavyeyi kullan.
+
 | Tuş | İşlev |
 |---|---|
-| W/S, A/D, Q/E | Burun, dönüş, yatış |
-| R/F, X | Gaz artır/azalt, dur |
-| Fareyle sürükle, Z | Etrafa bak, ortala |
-| Y | Sonraki hedef |
-| O | Otopilot (yaklaş, yörünge, takip) |
-| J | Akı Sürüşü ile hedefe git |
-| Boşluk, C | Işın, torpido |
-| K, H, L | Tara, çağrı gönder, kenetlen |
-| M, V, U, Esc | Harita, görünüm, göstergeler, duraklat |
+| Enter | Sıradaki adım |
+| Y, O, J | Sonraki hedef, otopilot, rotaya gir |
+| K, H, L, B | Tara, çağrı, kenetlen, yetenek |
+| M, V, Z, U, Esc | Harita, dış görünüm, ortala, göstergeler, duraklat |
+| Pilot: W/A/S/D, Q/E, R/F/X | Yön, yatış, gaz |
+| Taktik: Boşluk, C | Ateş, torpido |
+| Bilim: A/D, W/S | Frekans, faz |
+| Kaptan: Boşluk | Ateş serbest / ateş kes |
 
 ## Yerelde çalıştırma
 
